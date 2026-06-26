@@ -4,40 +4,81 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Pencil, Trash2 } from "lucide-react";
-import toast from "react-hot-toast";
+import { notify } from "@/lib/notify";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
 import { CATEGORY_LABELS, formatPrice } from "@/lib/utils";
 import type { Product } from "@/lib/types";
 
+const FIELD_LABELS: Record<"is_featured" | "is_best_seller", string> = {
+  is_featured: "Featured",
+  is_best_seller: "Best Seller",
+};
+
 export function ProductsTable({ products }: { products: Product[] }) {
   const router = useRouter();
   const [busy, setBusy] = useState<string | null>(null);
+  // Local mirror of the server data so toggles update the UI instantly
+  // (optimistic) and can be reverted if the request fails.
+  const [rows, setRows] = useState<Product[]>(products);
+
+  // Re-sync local state when the server sends fresh data (router.refresh()).
+  // Adjusting state during render is React's recommended alternative to an
+  // effect for "reset when a prop changes".
+  const [prevProducts, setPrevProducts] = useState(products);
+  if (products !== prevProducts) {
+    setPrevProducts(products);
+    setRows(products);
+  }
 
   async function toggle(p: Product, field: "is_featured" | "is_best_seller") {
+    const next = !p[field];
     setBusy(p.id);
-    await fetch(`/api/products/${p.id}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ [field]: !p[field] }),
-    });
-    setBusy(null);
-    router.refresh();
+    // Optimistic update — reflect the change immediately.
+    setRows((prev) =>
+      prev.map((r) => (r.id === p.id ? { ...r, [field]: next } : r))
+    );
+
+    try {
+      const res = await fetch(`/api/products/${p.id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ [field]: next }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      notify.success(
+        `${FIELD_LABELS[field]} ${next ? "enabled" : "disabled"} for "${p.name}"`
+      );
+      router.refresh();
+    } catch {
+      // Revert the optimistic change on failure.
+      setRows((prev) =>
+        prev.map((r) => (r.id === p.id ? { ...r, [field]: p[field] } : r))
+      );
+      notify.error(
+        `Couldn't update ${FIELD_LABELS[field].toLowerCase()} — please try again`
+      );
+    } finally {
+      setBusy(null);
+    }
   }
 
   async function remove(p: Product) {
     if (!confirm(`Delete "${p.name}"? This cannot be undone.`)) return;
     setBusy(p.id);
-    const res = await fetch(`/api/products/${p.id}`, { method: "DELETE" });
-    setBusy(null);
-    if (res.ok) {
-      toast.success("Product deleted");
+    try {
+      const res = await fetch(`/api/products/${p.id}`, { method: "DELETE" });
+      if (!res.ok) throw new Error(String(res.status));
+      setRows((prev) => prev.filter((r) => r.id !== p.id));
+      notify.success("Product deleted");
       router.refresh();
-    } else {
-      toast.error("Delete failed");
+    } catch {
+      notify.error("Delete failed — please try again");
+    } finally {
+      setBusy(null);
     }
   }
 
-  if (products.length === 0) {
+  if (rows.length === 0) {
     return (
       <p className="bg-surface border border-border p-10 text-center text-muted">
         No products yet.{" "}
@@ -64,7 +105,7 @@ export function ProductsTable({ products }: { products: Product[] }) {
           </tr>
         </thead>
         <tbody>
-          {products.map((p) => (
+          {rows.map((p) => (
             <tr key={p.id} className="border-b border-border last:border-0">
               <td className="px-4 py-3">
                 <div className="flex items-center gap-3">
