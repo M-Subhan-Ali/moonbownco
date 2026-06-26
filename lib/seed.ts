@@ -636,5 +636,5 @@ export const seedSettings: SiteSettings = {
     "https://www.instagram.com/moonbowandco?igsh=MWs2OG03bDUzYjB6MQ%3D%3D&utm_source=qr",
   tiktok_url: "https://www.tiktok.com/@moonbowandco?_r=1&_t=ZS-93v2hJP72cU",
   announcement_bar:
-    "Free delivery on orders above Rs. 3000 across Pakistan 🇵🇰",
+    "Free delivery on orders above Rs. 6000 across Pakistan 🇵🇰",
 };
