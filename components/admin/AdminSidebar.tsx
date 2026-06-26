@@ -12,6 +12,7 @@ import {
   Layers,
   Star,
 } from "lucide-react";
+import { notify } from "@/lib/notify";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -29,6 +30,7 @@ export function AdminSidebar() {
 
   async function logout() {
     await fetch("/api/auth/logout", { method: "POST" });
+    notify.success("Logged out");
     router.replace("/login");
     router.refresh();
   }

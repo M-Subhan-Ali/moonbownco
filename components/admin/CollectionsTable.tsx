@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Pencil, Trash2, ExternalLink } from "lucide-react";
-import toast from "react-hot-toast";
+import { notify } from "@/lib/notify";
 import type { Collection } from "@/lib/types";
 
 export function CollectionsTable({
@@ -17,10 +17,10 @@ export function CollectionsTable({
     if (!confirm(`Delete collection "${c.name}"?`)) return;
     const res = await fetch(`/api/collections/${c.id}`, { method: "DELETE" });
     if (res.ok) {
-      toast.success("Collection deleted");
+      notify.success("Collection deleted");
       router.refresh();
     } else {
-      toast.error("Delete failed");
+      notify.error("Delete failed");
     }
   }
 

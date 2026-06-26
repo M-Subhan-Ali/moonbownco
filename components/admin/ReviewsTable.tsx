@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { Trash2 } from "lucide-react";
-import toast from "react-hot-toast";
+import { notify } from "@/lib/notify";
 import { StarRating } from "@/components/ui/StarRating";
 import { formatDate } from "@/lib/utils";
 import type { Review } from "@/lib/types";
@@ -20,10 +20,10 @@ export function ReviewsTable({
     if (!confirm("Delete this review?")) return;
     const res = await fetch(`/api/reviews/${id}`, { method: "DELETE" });
     if (res.ok) {
-      toast.success("Review deleted");
+      notify.success("Review deleted");
       router.refresh();
     } else {
-      toast.error("Delete failed");
+      notify.error("Delete failed");
     }
   }
 

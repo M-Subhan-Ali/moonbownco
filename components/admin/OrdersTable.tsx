@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import toast from "react-hot-toast";
+import { notify } from "@/lib/notify";
 import { formatPrice, formatDate } from "@/lib/utils";
 import type { Order, OrderStatus } from "@/lib/types";
 
@@ -24,10 +24,10 @@ export function OrdersTable({ orders }: { orders: Order[] }) {
       body: JSON.stringify({ status }),
     });
     if (res.ok) {
-      toast.success("Status updated");
+      notify.success("Status updated");
       router.refresh();
     } else {
-      toast.error("Update failed");
+      notify.error("Update failed");
     }
   }
 

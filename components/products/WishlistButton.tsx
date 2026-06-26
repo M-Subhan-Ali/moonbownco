@@ -1,7 +1,7 @@
 "use client";
 
 import { Heart } from "lucide-react";
-import toast from "react-hot-toast";
+import { notify } from "@/lib/notify";
 import { useWishlist } from "@/components/wishlist/WishlistContext";
 import { cn } from "@/lib/utils";
 import type { Product } from "@/lib/types";
@@ -14,7 +14,7 @@ export function WishlistButton({ product }: { product: Product }) {
     <button
       onClick={() => {
         toggle(product);
-        toast.success(
+        notify.success(
           active ? "Removed from wishlist" : "Added to wishlist"
         );
       }}

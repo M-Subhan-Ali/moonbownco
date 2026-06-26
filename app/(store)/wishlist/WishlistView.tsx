@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Heart, X } from "lucide-react";
-import toast from "react-hot-toast";
+import { notify } from "@/lib/notify";
 import { useWishlist } from "@/components/wishlist/WishlistContext";
 import { useCart } from "@/components/cart/CartContext";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
@@ -77,7 +77,7 @@ export function WishlistView() {
                           price: item.price,
                           images: item.image ? [item.image] : [],
                         } as Product);
-                        toast.success(`${item.name} added to cart`);
+                        notify.success(`${item.name} added to cart`);
                       }}
                     >
                       Add to Cart

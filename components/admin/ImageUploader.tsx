@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ImagePlus, X } from "lucide-react";
-import toast from "react-hot-toast";
+import { notify } from "@/lib/notify";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
 
 export function ImageUploader({
@@ -25,9 +25,9 @@ export function ImageUploader({
         const res = await fetch("/api/upload", { method: "POST", body: fd });
         const data = await res.json();
         if (res.ok && data.url) uploaded.push(data.url);
-        else toast.error(data.error || "Upload failed");
+        else notify.error(data.error || "Upload failed");
       } catch {
-        toast.error("Upload failed");
+        notify.error("Upload failed");
       }
     }
     onChange([...value, ...uploaded]);

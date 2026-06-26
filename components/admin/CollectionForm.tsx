@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import toast from "react-hot-toast";
+import { notify } from "@/lib/notify";
 import { ImageUploader } from "./ImageUploader";
 import { Button } from "@/components/ui/Button";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
@@ -63,11 +63,11 @@ export function CollectionForm({
     );
     setSaving(false);
     if (res.ok) {
-      toast.success(editing ? "Collection updated" : "Collection created");
+      notify.success(editing ? "Collection updated" : "Collection created");
       router.push("/admin/collections");
       router.refresh();
     } else {
-      toast.error("Save failed");
+      notify.error("Save failed");
     }
   }
 

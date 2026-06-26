@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Star } from "lucide-react";
-import toast from "react-hot-toast";
+import { notify } from "@/lib/notify";
 import { StarRating } from "@/components/ui/StarRating";
 import { Button } from "@/components/ui/Button";
 import { cn, formatDate } from "@/lib/utils";
@@ -45,10 +45,10 @@ export function ProductReviews({
       setReviews((prev) => [review, ...prev]);
       setShowForm(false);
       setRating(5);
-      toast.success("Thank you for your review!");
+      notify.success("Thank you for your review!");
       (e.target as HTMLFormElement).reset();
     } catch {
-      toast.error("Could not submit review.");
+      notify.error("Could not submit review.");
     } finally {
       setSubmitting(false);
     }

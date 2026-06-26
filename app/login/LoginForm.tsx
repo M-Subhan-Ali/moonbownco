@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import toast from "react-hot-toast";
+import { notify } from "@/lib/notify";
 import { Button } from "@/components/ui/Button";
 
 export function LoginForm({ redirectTo }: { redirectTo: string }) {
@@ -20,10 +20,11 @@ export function LoginForm({ redirectTo }: { redirectTo: string }) {
         body: JSON.stringify({ password }),
       });
       if (!res.ok) throw new Error();
+      notify.success("Welcome back");
       router.replace(redirectTo);
       router.refresh();
     } catch {
-      toast.error("Invalid password");
+      notify.error("Invalid password");
       setLoading(false);
     }
   }

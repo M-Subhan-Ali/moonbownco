@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import toast from "react-hot-toast";
+import { notify } from "@/lib/notify";
 import { ImageUploader } from "./ImageUploader";
 import { Button } from "@/components/ui/Button";
 import { slugify } from "@/lib/utils";
@@ -75,11 +75,11 @@ export function ProductForm({ product }: { product?: Product }) {
     );
     setSaving(false);
     if (res.ok) {
-      toast.success(editing ? "Product updated" : "Product created");
+      notify.success(editing ? "Product updated" : "Product created");
       router.push("/admin/products");
       router.refresh();
     } else {
-      toast.error("Save failed");
+      notify.error("Save failed");
     }
   }
 

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import toast from "react-hot-toast";
+import { notify } from "@/lib/notify";
 import { useCart } from "@/components/cart/CartContext";
 import { Button } from "@/components/ui/Button";
 import { formatPrice } from "@/lib/utils";
@@ -17,7 +17,7 @@ export function CheckoutForm() {
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (items.length === 0) {
-      toast.error("Your cart is empty.");
+      notify.error("Your cart is empty.");
       return;
     }
     const form = new FormData(e.currentTarget);
@@ -46,10 +46,10 @@ export function CheckoutForm() {
       });
       if (!res.ok) throw new Error("Order failed");
       clear();
-      toast.success("Order placed!");
+      notify.success("Order placed!");
       router.push("/thank-you");
     } catch {
-      toast.error("Something went wrong. Please try again.");
+      notify.error("Something went wrong. Please try again.");
     } finally {
       setSubmitting(false);
     }

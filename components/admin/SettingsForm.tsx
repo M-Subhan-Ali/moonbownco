@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import toast from "react-hot-toast";
+import { notify } from "@/lib/notify";
 import { Button } from "@/components/ui/Button";
 import type { SiteSettings } from "@/lib/types";
 
@@ -36,10 +36,10 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
     });
     setSaving(false);
     if (res.ok) {
-      toast.success("Settings saved");
+      notify.success("Settings saved");
       router.refresh();
     } else {
-      toast.error("Save failed");
+      notify.error("Save failed");
     }
   }
 
