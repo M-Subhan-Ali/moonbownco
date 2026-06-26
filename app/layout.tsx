@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
-import { Toaster } from "react-hot-toast";
+import { AppToaster } from "@/components/ui/AppToaster";
 import { CartProvider } from "@/components/cart/CartContext";
 import { WishlistProvider } from "@/components/wishlist/WishlistContext";
 import "./globals.css";
@@ -35,10 +35,7 @@ export default function RootLayout({
         <CartProvider>
           <WishlistProvider>
             {children}
-            <Toaster
-              position="bottom-center"
-              toastOptions={{ style: { background: "#1a1a1a", color: "#fff" } }}
-            />
+            <AppToaster />
           </WishlistProvider>
         </CartProvider>
       </body>
