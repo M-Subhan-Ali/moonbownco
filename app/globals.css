@@ -53,6 +53,46 @@ h3,
   scrollbar-width: none;
 }
 
+/* ------------------------------------------- Dual-thumb price range slider */
+/* Two range inputs are overlaid; the tracks are transparent so only the
+   thumbs are interactive. pointer-events are re-enabled on the thumbs only. */
+.price-thumb {
+  pointer-events: none;
+}
+.price-thumb::-webkit-slider-thumb {
+  pointer-events: auto;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  border: 2px solid var(--color-secondary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  margin-top: 0;
+}
+.price-thumb::-moz-range-thumb {
+  pointer-events: auto;
+  height: 16px;
+  width: 16px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  border: 2px solid var(--color-secondary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+.price-thumb::-webkit-slider-runnable-track {
+  background: transparent;
+}
+.price-thumb::-moz-range-track {
+  background: transparent;
+}
+.price-thumb:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
 /* Refined gold scrollbar for the premium feel */
 ::-webkit-scrollbar {
   width: 10px;
