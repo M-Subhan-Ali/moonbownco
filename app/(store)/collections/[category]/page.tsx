@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SectionHeading } from "@/components/home/SectionHeading";
-import { ProductGrid } from "@/components/products/ProductGrid";
+import { CollectionBrowser } from "@/components/products/CollectionBrowser";
 import {
   getCollectionBySlug,
   getCollectionProducts,
@@ -45,7 +45,7 @@ export default async function CollectionPage({
     return (
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-12">
         <SectionHeading eyebrow="Collection">{label}</SectionHeading>
-        <ProductGrid
+        <CollectionBrowser
           products={products}
           emptyMessage={`No ${label.toLowerCase()} yet — check back soon.`}
         />
@@ -68,7 +68,7 @@ export default async function CollectionPage({
           {collection.description}
         </p>
       )}
-      <ProductGrid
+      <CollectionBrowser
         products={products}
         emptyMessage="This collection is being curated — check back soon."
       />

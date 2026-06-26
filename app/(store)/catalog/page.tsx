@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SectionHeading } from "@/components/home/SectionHeading";
-import { ProductGrid } from "@/components/products/ProductGrid";
+import { CollectionBrowser } from "@/components/products/CollectionBrowser";
 import { getProducts } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -13,7 +13,7 @@ export default async function CatalogPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-12">
       <SectionHeading>All Products</SectionHeading>
-      <ProductGrid products={products} />
+      <CollectionBrowser products={products} />
     </div>
   );
 }
