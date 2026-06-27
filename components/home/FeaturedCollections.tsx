@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
+import { Parallax } from "@/components/ui/motion/Parallax";
 import { SectionHeading } from "./SectionHeading";
 import type { Collection } from "@/lib/types";
 
@@ -20,10 +21,12 @@ export function FeaturedCollections({
               href={`/collections/${c.slug}`}
               className="group relative block aspect-[3/2] sm:aspect-[16/9] overflow-hidden"
             >
-              <div
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-[1400ms] ease-out group-hover:scale-110"
-                style={{ backgroundImage: `url(${c.image ?? ""})` }}
-              />
+              <Parallax className="absolute inset-0" distance={50}>
+                <div
+                  className="absolute -inset-[8%] bg-cover bg-center transition-transform duration-[1400ms] ease-out group-hover:scale-110"
+                  style={{ backgroundImage: `url(${c.image ?? ""})` }}
+                />
+              </Parallax>
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
               <div className="absolute inset-3 border border-accent/0 group-hover:border-accent/60 transition-all duration-500" />
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-6">
