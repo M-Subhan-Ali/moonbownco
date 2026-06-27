@@ -1,14 +1,23 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { SiteSettings } from "@/lib/types";
+
+const HERO_IMAGE = "/products/IMG_0165.jpg.jpeg";
 
 export function HeroBanner({ settings }: { settings: SiteSettings }) {
   return (
     <section className="relative h-[80vh] min-h-[460px] sm:h-[88vh] sm:min-h-[560px] w-full flex items-center justify-center text-center text-white overflow-hidden">
-      {/* Ken-burns background */}
+      {/* Ken-burns background — `priority` preloads the LCP image so it shows
+          instantly instead of popping in after a low-priority CSS background. */}
       <div className="absolute inset-0 overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center animate-kenburns"
-          style={{ backgroundImage: "url(/products/IMG_0165.jpg.jpeg)" }}
+        <Image
+          src={HERO_IMAGE}
+          alt=""
+          fill
+          priority
+          fetchPriority="high"
+          sizes="100vw"
+          className="object-cover object-center animate-kenburns"
         />
       </div>
       <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/70" />
