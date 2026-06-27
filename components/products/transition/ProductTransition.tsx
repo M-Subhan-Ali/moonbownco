@@ -65,26 +65,13 @@ export function ProductTransitionProvider({
         return;
       }
 
-      const reveal = () => {
-        startedAt.current = Date.now();
-        setArrived(false);
-        setZoom(payload);
-        router.push(`/products/${payload.slug}`);
-      };
-
-      // Only start the zoom once the image is fully decoded so it never
-      // streams in mid-animation. currentSrc is normally already cached, so
-      // this resolves instantly; a short timeout guards against any stall.
-      const pre = new window.Image();
-      pre.src = payload.src;
-      let done = false;
-      const fire = () => {
-        if (done) return;
-        done = true;
-        reveal();
-      };
-      pre.decode().then(fire).catch(fire);
-      window.setTimeout(fire, 300);
+      // Respond on the first click. The source is the card's currentSrc, which
+      // is already fully loaded and decoded (it's painted on the card), so the
+      // overlay reuses the cached image with no partial load — no gating needed.
+      startedAt.current = Date.now();
+      setArrived(false);
+      setZoom(payload);
+      router.push(`/products/${payload.slug}`);
     },
     [reduce, router]
   );
