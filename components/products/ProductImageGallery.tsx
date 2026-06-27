@@ -42,7 +42,7 @@ export function ProductImageGallery({
       <button
         type="button"
         onClick={() => setZoomed(true)}
-        className="group relative aspect-[4/5] w-full overflow-hidden bg-bg cursor-zoom-in"
+        className="group relative aspect-[4/5] w-full overflow-hidden bg-bg cursor-zoom-in animate-fade-up"
         aria-label="View larger image"
       >
         <ImageWithFallback

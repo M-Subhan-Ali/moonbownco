@@ -1,8 +1,9 @@
-import Link from "next/link";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
 import { Badge } from "@/components/ui/Badge";
 import { WishlistHeart } from "./WishlistHeart";
 import { PriceDisplay } from "./PriceDisplay";
+import { ProductCardLink } from "./ProductCardLink";
+import { Tilt } from "@/components/ui/motion/Tilt";
 import { discountPercent } from "@/lib/utils";
 import type { Product } from "@/lib/types";
 
@@ -14,8 +15,17 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <div className="group relative block">
       <WishlistHeart product={product} />
-      <Link href={`/products/${product.slug}`} className="block">
-      <div className="relative aspect-[4/5] overflow-hidden bg-bg">
+      <ProductCardLink
+        slug={product.slug}
+        image={product.images?.[0] ?? ""}
+        alt={product.name}
+        className="block"
+      >
+      <Tilt>
+      <div
+        data-zoom-image
+        className="relative aspect-[4/5] overflow-hidden bg-bg"
+      >
         {/* Primary image */}
         <ImageWithFallback
           src={product.images?.[0] ?? ""}
@@ -47,6 +57,7 @@ export function ProductCard({ product }: { product: Product }) {
           </div>
         </div>
       </div>
+      </Tilt>
 
       <div className="pt-4 text-center">
         <h3 className="font-serif text-lg leading-tight transition-colors group-hover:text-secondary">
@@ -58,7 +69,7 @@ export function ProductCard({ product }: { product: Product }) {
           className="justify-center mt-1 text-sm"
         />
       </div>
-      </Link>
+      </ProductCardLink>
     </div>
   );
 }

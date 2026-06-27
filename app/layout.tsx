@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Inter } from "next/font/google";
 import { AppToaster } from "@/components/ui/AppToaster";
 import { CartProvider } from "@/components/cart/CartContext";
 import { WishlistProvider } from "@/components/wishlist/WishlistContext";
+import { ProductTransitionProvider } from "@/components/products/transition/ProductTransition";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -34,7 +35,9 @@ export default function RootLayout({
       <body className="min-h-screen">
         <CartProvider>
           <WishlistProvider>
-            {children}
+            <ProductTransitionProvider>
+              {children}
+            </ProductTransitionProvider>
             <AppToaster />
           </WishlistProvider>
         </CartProvider>
