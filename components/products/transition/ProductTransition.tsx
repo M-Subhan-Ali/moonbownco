@@ -64,10 +64,27 @@ export function ProductTransitionProvider({
         router.push(`/products/${payload.slug}`);
         return;
       }
-      startedAt.current = Date.now();
-      setArrived(false);
-      setZoom(payload);
-      router.push(`/products/${payload.slug}`);
+
+      const reveal = () => {
+        startedAt.current = Date.now();
+        setArrived(false);
+        setZoom(payload);
+        router.push(`/products/${payload.slug}`);
+      };
+
+      // Only start the zoom once the image is fully decoded so it never
+      // streams in mid-animation. currentSrc is normally already cached, so
+      // this resolves instantly; a short timeout guards against any stall.
+      const pre = new window.Image();
+      pre.src = payload.src;
+      let done = false;
+      const fire = () => {
+        if (done) return;
+        done = true;
+        reveal();
+      };
+      pre.decode().then(fire).catch(fire);
+      window.setTimeout(fire, 300);
     },
     [reduce, router]
   );

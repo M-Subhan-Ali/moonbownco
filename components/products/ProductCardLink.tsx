@@ -46,11 +46,18 @@ export function ProductCardLink({
       ref.current?.querySelector<HTMLElement>("[data-zoom-image]");
     if (!imgEl) return;
 
+    // Reuse the exact image the card already loaded. next/image serves an
+    // optimized URL (e.g. /_next/image?url=…&w=640), so reading currentSrc
+    // guarantees a cache hit in the overlay — otherwise it would re-download
+    // the raw original and visibly stream in mid-zoom.
+    const innerImg = imgEl.querySelector<HTMLImageElement>("img");
+    const loadedSrc = innerImg?.currentSrc || innerImg?.src || image;
+
     const rect = imgEl.getBoundingClientRect();
     e.preventDefault();
     start({
       slug,
-      src: image,
+      src: loadedSrc,
       alt,
       rect: {
         left: rect.left,
